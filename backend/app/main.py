@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import engine, Base
 from app.models import Customer, Note, Interaction # triggers registration
-from app.routes import customer
+from app.routes import customer, note, interaction
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -24,3 +24,5 @@ app.add_middleware(
 )
 
 app.include_router(customer.router)
+app.include_router(note.router)
+app.include_router(interaction.router)
