@@ -17,7 +17,7 @@ class CustomerUpdate(BaseModel):
     email: str | None = Field(None, max_length=255)
     phone: str | None = Field(None, max_length=50)
     company: str | None = Field(None, max_length=100)
-    stage: Literal["lead", "active", "closed"] | None = None
+    stage: Literal["Lead", "Active", "Closed"] | None = None
     preferences: dict[str, str] | None = None
     
 # What the API sends back
