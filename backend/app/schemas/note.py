@@ -4,6 +4,14 @@ from datetime import datetime
 # What the client sends to create a note on a customer
 class NoteCreate(BaseModel):
     content: str = Field(..., min_length=1, description="Notes on a customer")
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "content": "Called about new car. Interested in luxury car."
+            }
+        }
+    )
     
 # What the API sends back
 class NoteResponse(BaseModel):

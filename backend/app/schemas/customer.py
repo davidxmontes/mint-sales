@@ -10,7 +10,20 @@ class CustomerCreate(BaseModel):
     company: str | None = Field(None, max_length=100, description="Company the customer represents")
     stage: Literal["Lead", "Active", "Closed"] = Field("Lead", description="Sales pipeline stage")
     preferences: dict[str, str] | None = Field(None, description="Key-value pairs like budget, contact method")
-    
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "name": "John Doe",
+                "email": "jdoe@mint.com",
+                "phone": "555-123-4567",
+                "company": "Mint Corp",
+                "stage": "Lead",
+                "preferences": {"budget": "high", "contact_method": "email"}
+            }
+        }
+    )
+
 # What the client sends to update a customer
 class CustomerUpdate(BaseModel):
     name: str | None = Field(None, min_length=1, max_length=255)
@@ -19,6 +32,14 @@ class CustomerUpdate(BaseModel):
     company: str | None = Field(None, max_length=100)
     stage: Literal["Lead", "Active", "Closed"] | None = None
     preferences: dict[str, str] | None = None
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "stage": "Active"
+            }
+        }
+    )
     
 # What the API sends back
 class CustomerResponse(BaseModel):
