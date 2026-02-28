@@ -17,5 +17,6 @@ class Customer(Base):
     last_contact: Mapped[datetime | None] = mapped_column(DateTime, server_default=func.now())
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now())
-    notes = relationship("Notes", back_populates="customer", cascade="all, delete-oprhan")
-    
+    notes = relationship("Note", back_populates="customer", cascade="all, delete-orphan")
+    interactions = relationship("Interaction", back_populates="customer", cascade="all, delete-orphan")
+
