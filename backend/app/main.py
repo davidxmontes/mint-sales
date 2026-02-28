@@ -13,7 +13,7 @@ async def lifespan(app: FastAPI):
     # Shutdown events, cleanup activities here
     
 
-app = FastAPI(title="Sales Assistant API")
+app = FastAPI(title="Sales Assistant API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
