@@ -1,4 +1,4 @@
-import CustomerTable from "../customers/customer-table";
+import { CustomerTable } from "../customers/customer-table";
 import AgentSuggestions from "../agent/agent_suggestions";
 
 export function Dashboard() {

@@ -8,7 +8,7 @@ const STAGE_STYLES: Record<CustomerStage, string> = {
     Closed: "bg-stage-closed text-stage-closed-text",
 };
 
-export default function CustomerTable() {
+export function CustomerTable() {
     const [customers, setCustomers] = useState<Customer[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
