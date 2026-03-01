@@ -9,11 +9,13 @@ export function Dashboard() {
             <div className="grid grid-cols-3 gap-6">
                 <section className="col-span-2 bg-white rounded-lg border border-secondary-200 p-6">
                     <h2 className="text-lg font-semibold mb-3 text-secondary-900">Customer Overview</h2>
-                    <CustomerTable />
+                    <CustomerTable onSelectCustomer={(id) => {
+                        // Handle customer selection
+                    }}/>
                 </section>
 
                 <section className="bg-white rounded-lg border border-secondary-200 p-6">
-                    <h2 className="text-lg font-semibold mb-3 text-secondary-900">Agent Suggestions</h2>
+                    <h2 className="text-lg font-semibold mb-3 text-secondary-900">Minty Suggestions</h2>
                     <AgentSuggestions />
                 </section>
             </div>
