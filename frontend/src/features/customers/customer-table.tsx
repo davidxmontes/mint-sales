@@ -8,7 +8,12 @@ const STAGE_STYLES: Record<CustomerStage, string> = {
     Closed: "bg-stage-closed text-stage-closed-text",
 };
 
-export function CustomerTable() {
+interface CustomerTableProps {
+    onSelectCustomer: (id: number) => void;
+    refreshKey?: number; // Optional prop to trigger refresh when changed
+}
+
+export function CustomerTable({ onSelectCustomer, refreshKey }: CustomerTableProps) {
     const [customers, setCustomers] = useState<Customer[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -18,7 +23,7 @@ export function CustomerTable() {
             .then(setCustomers)
             .catch((err) => setError(err.message))
             .finally(() => setLoading(false));
-    }, []);
+    }, [refreshKey]); // Re-fetch customers when refreshKey changes
 
     if (loading) return <p className="p-8 text-secondary-500">Loading...</p>;
     if (error) return <p className="p-8 text-danger-500">Error: {error}</p>;
@@ -39,7 +44,7 @@ export function CustomerTable() {
                     </thead>
                     <tbody>
                         {customers.map((customer) => (
-                            <tr key={customer.id} className="border-b border-secondary-100 hover:bg-secondary-50 text-secondary-700">
+                            <tr key={customer.id} className="border-b border-secondary-100 hover:bg-secondary-50 text-secondary-700 cursor-pointer" onClick={() => onSelectCustomer(customer.id)}>
                                 <td className="py-3 px-4 font-medium text-secondary-900">{customer.name}</td>
                                 <td className="py-3 px-4">{customer.email ?? "—"}</td>
                                 <td className="py-3 px-4">{customer.company ?? "—"}</td>
