@@ -1,10 +1,19 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import CustomerList from "./features/customers/customer-list";
+import { BrowserRouter, Routes, Route } from 'react-router';
+import { Dashboard } from './features/dashboard/dashboard';
+import { Navbar } from './shared/components/navbar';
+import { Customers } from './features/customers/customers';
 
 function App() {
-    return <CustomerList />;
+    return (
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/customers" element={<Customers />} />
+            <Route path="/agents" element={<div className="p-8 text-secondary-500">Agent page coming soon...</div>} />
+        </Routes>
+      </BrowserRouter>  
+    );
 }
 
 export default App;
