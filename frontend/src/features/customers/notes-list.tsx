@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { getNotes, createNote} from "../../shared/api/note-api";
+import { getNotes, createNote, deleteNote} from "../../shared/api/note-api";
 import type { Note } from "../../shared/types/note";
+import { Plus, X, Trash2 } from "lucide-react";
 
 export function NotesList({ customerId }: { customerId: number }) {
     const [notes, setNotes] = useState<Note[]>([]);
@@ -29,6 +30,14 @@ export function NotesList({ customerId }: { customerId: number }) {
             });
     }
 
+    function handleDelete(noteId: number) {
+        deleteNote(customerId, noteId)
+            .then(() => {
+                getNotes(customerId).then(setNotes); // refresh notes after deletion
+            })
+            .catch((err) => setError(err.message));
+    }
+
 
     if (loading) return <p className="p-4 text-secondary-500">Loading notes...</p>;
     if (error) return <p className="p-4 text-danger-500">Error: {error}</p>;
@@ -36,7 +45,12 @@ export function NotesList({ customerId }: { customerId: number }) {
 
     return (
         <div className="space-y-4">
-            {!showForm && (<button onClick={() => setShowForm(true)} className="px-3 py-1 bg-primary-500 text-white rounded-md hover:bg-primary-600 text-sm">Add Note</button>)}
+            <div className="flex items-center justify-between">
+                <h2 className="text-xl font-semibold text-primary-600">Notes</h2>
+                <button onClick={() => setShowForm(!showForm)} className="text-primary-500 hover:text-primary-600">
+                    {showForm ? <X size={20} /> : <Plus size={20} />}
+                </button>
+            </div>
             <div className="space-y-3">
                 {showForm && (
                     <div className="space-y-2">
@@ -66,8 +80,15 @@ export function NotesList({ customerId }: { customerId: number }) {
                     ? <p className="text-sm text-secondary-500">No notes yet.</p>
                     : notes.map((note) => (
                         <div key={note.id} className="border border-secondary-200 rounded-md p-3 bg-secondary-50">
-                            <p className="text-sm text-secondary-700">{note.content}</p>
-                            <p className="text-xs text-secondary-500 mt-1">{new Date(note.created_at).toLocaleString()}</p>
+                            <div className="flex items-start justify-between gap-2">
+                                <p className="text-sm text-secondary-700">{note.content}</p>
+                                <div className="flex items-center gap-2 shrink-0">
+                                    <span className="text-xs text-secondary-500">{new Date(note.created_at).toLocaleString()}</span>
+                                    <button onClick={() => handleDelete(note.id)} className="text-danger-500 hover:text-danger-700">
+                                        <Trash2 size={16} />
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     ))
                 }
