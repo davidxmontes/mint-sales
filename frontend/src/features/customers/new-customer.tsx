@@ -11,7 +11,11 @@ const INITIAL_FORM: CustomerCreate = {
     stage: "Lead",
 };
 
-export function NewCustomer() {
+interface NewCustomerProps {
+    onCustomerCreated?: () => void; // Optional callback to refresh customer list after creation
+}
+
+export function NewCustomer({ onCustomerCreated }: NewCustomerProps) {
 
     const [form, setForm] = useState<CustomerCreate>(INITIAL_FORM);
 
@@ -27,7 +31,12 @@ export function NewCustomer() {
         setError(null);
 
         createCustomer(form)
-            .then(() => setForm(INITIAL_FORM))
+            .then(() => {
+                setForm(INITIAL_FORM);
+                if (onCustomerCreated) {
+                    onCustomerCreated();
+                }
+            })
             .catch((err) => setError(err.message))
             .finally(() => setSubmitting(false));
             
