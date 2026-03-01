@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { getCustomer, updateCustomer } from "../../shared/api/customer-api";
 import type { Customer, CustomerUpdate } from "../../shared/types/customer";
+import { NotesList } from "./notes-list";
+import { InteractionsList } from "./interactions-list";
 
 export function CustomerDetail({ id }: { id: number }) {
     const [customer, setCustomer] = useState<Customer | null>(null);
@@ -20,7 +22,7 @@ export function CustomerDetail({ id }: { id: number }) {
         setIsEditing(true);
     };
     
-    const submitEdits = () => {
+    const handleSubmit = () => {
         updateCustomer(id, form)
             .then((updated) => {
                 setCustomer(updated);
@@ -67,8 +69,10 @@ export function CustomerDetail({ id }: { id: number }) {
                         <option value="Closed">Closed</option>
                     </select>
 
-                    <button onClick={() => submitEdits()} className="px-4 py-2 bg-primary-500 text-white rounded-md hover:bg-primary-600">Save</button>
-                    <button onClick={() => setIsEditing(false)} className="px-4 py-2 bg-secondary-500 text-white rounded-md hover:bg-secondary-600">Cancel</button>
+                    <div className="flex gap-2">
+                        <button onClick={() => handleSubmit()} className="px-4 py-2 bg-primary-500 text-white rounded-md hover:bg-primary-600">Save</button>
+                        <button onClick={() => setIsEditing(false)} className="px-4 py-2 bg-secondary-500 text-white rounded-md hover:bg-secondary-600">Cancel</button>
+                    </div>
                 </div>
                 ) : (
             <div className="space-y-4">
@@ -79,6 +83,17 @@ export function CustomerDetail({ id }: { id: number }) {
             </div>
             )
         }
+
+            <div className="my-6 border-t border-secondary-200"></div>            
+            <div>
+                <h2 className="text-xl font-semibold text-primary-600 mb-4">Notes</h2>
+                <NotesList customerId={customer.id} />
+            </div>
+            <div className="my-6 border-t border-secondary-200"></div>
+            <div>
+                <h2 className="text-xl font-semibold text-primary-600 mb-4">Interactions</h2>
+                <InteractionsList customerId={customer.id} />
+            </div>
         </div>
     );
 }
