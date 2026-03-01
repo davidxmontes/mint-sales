@@ -8,7 +8,7 @@ const STAGE_STYLES: Record<CustomerStage, string> = {
     Closed: "bg-stage-closed text-stage-closed-text",
 };
 
-export default function CustomerList() {
+export default function CustomerTable() {
     const [customers, setCustomers] = useState<Customer[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -25,9 +25,6 @@ export default function CustomerList() {
 
     return (
         <div>
-            <div className="h-1 bg-primary-500" />
-            <div className="p-8">
-            <h1 className="text-2xl font-bold mb-6 text-primary-600">Customers</h1>
             {customers.length === 0 ? (
                 <p className="text-secondary-500">No customers yet.</p>
             ) : (
@@ -57,6 +54,5 @@ export default function CustomerList() {
                 </table>
             )}
             </div>
-        </div>
     );
 }
