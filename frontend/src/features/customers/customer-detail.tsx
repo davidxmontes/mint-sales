@@ -84,16 +84,10 @@ export function CustomerDetail({ id }: { id: number }) {
             )
         }
 
-            <div className="my-6 border-t border-secondary-200"></div>            
-            <div>
-                <h2 className="text-xl font-semibold text-primary-600 mb-4">Notes</h2>
-                <NotesList customerId={customer.id} />
-            </div>
             <div className="my-6 border-t border-secondary-200"></div>
-            <div>
-                <h2 className="text-xl font-semibold text-primary-600 mb-4">Interactions</h2>
-                <InteractionsList customerId={customer.id} />
-            </div>
+            <NotesList customerId={customer.id} />
+            <div className="my-6 border-t border-secondary-200"></div>
+            <InteractionsList customerId={customer.id} />
         </div>
     );
 }
